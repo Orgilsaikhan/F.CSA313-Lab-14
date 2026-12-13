@@ -1,0 +1,19 @@
+$ git clone https://github.com/Orgilsaikhan/F.CSA313-Lab-14.git && cd F.CSA313-Lab-14
+commits: 8
+$ git diff bd63e5f HEAD -- staff.csv units.csv DATA_DICTIONARY.md | wc -l
+0
+$ python3 -m venv venv && venv/bin/pip install -q pytest && venv/bin/pytest -q
+............................................................             [100%]
+132 passed in 0.08s
+$ npm ci && npx playwright test     # PLAYWRIGHT_BROWSERS_PATH=/tmp/lab14_browsers (results/pw-browser.txt)
+added 3 packages in 181ms
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v1.html (189ms)
+  ✓  2 [chromium] › tests_pw/login.spec.ts:23:5 › self-healing (AI санал 1: getByRole) — demo-v2.html (121ms)
+  ✓  3 [chromium] › tests_pw/login.spec.ts:28:5 › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v2.html (117ms)
+  ✓  4 [chromium] › tests_pw/login.spec.ts:36:5 › семантик локатор getByRole — demo-v1.html (107ms)
+
+  4 passed (1.1s)
+$ git ls-files | grep -E "^(node_modules|venv|test-results)/|\.docx$|starter\.zip" | wc -l   ; git ls-files | grep -c package-lock.json
+tracked forbidden files: 0
+package-lock tracked: 1
