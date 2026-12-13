@@ -1,0 +1,78 @@
+Файл: staff.csv — 296 өгөгдлийн мөр, 12 багана
+
+Багана        өвөрмөц  хоосон  зай ±  латин үсэг
+staff_id          286       0      0         296
+lastname           50       0      4           1
+firstname          53       0      3           5
+unit_id            12       0      0         296
+unit_name          12       0      0           0
+job_title          11       0      0           0
+education           9       0      1           3
+email             283       8      0         288
+ext_phone         285       0      0           0
+room              187       1      0           3
+hire_date         288       0      0           0
+updated_at        196       0      0           0
+
+-- unit_id: утга бүрийн давтамж
+     31 'U03'
+     31 'U10'
+     29 'U01'
+     27 'U07'
+     27 'U08'
+     24 'U05'
+     24 'U12'
+     23 'U11'
+     22 'U09'
+     20 'U02'
+     19 'U04'
+     19 'U06'
+
+-- unit_name: утга бүрийн давтамж
+     32 'Мэдээллийн системийн тэнхим'
+     30 'Компьютерийн ухааны тэнхим'
+     30 'Номын сан'
+     28 'Санхүүгийн алба'
+     27 'Сургалтын алба'
+     24 'Захиргаа'
+     23 'Физикийн тэнхим'
+     23 'Хүний нөөцийн алба'
+     22 'Мэдээллийн технологийн төв'
+     20 'Программ хангамжийн тэнхим'
+     19 'Математикийн тэнхим'
+     18 'Хэл шинжлэлийн тэнхим'
+
+-- job_title: утга бүрийн давтамж
+     57 'Багш'
+     40 'Мэргэжилтэн'
+     28 'Дэд профессор'
+     26 'Инженер'
+     24 'Ахлах мэргэжилтэн'
+     23 'Номын санч'
+     23 'Нягтлан бодогч'
+     20 'Ахлах багш'
+     19 'Туслах багш'
+     18 'Менежер'
+     18 'Профессор'
+
+-- education: утга бүрийн давтамж
+    121 'Бакалавр'
+    120 'Магистр'
+     49 'Доктор'
+      1 'MSc'
+      1 'Master'
+      1 'Бакалавр.'
+      1 'Доктор (Ph.D)'
+      1 'Магистр '
+      1 'магистр'
+
+-- Кирилл баганад латин үсэг орсон утгууд (мөр, багана, утга, тэмдэгт)
+  Мөр 14: firstname='Tэмүүлэн' — 'T' LATIN CAPITAL LETTER T
+  Мөр 74: firstname='Сарангэpэл' — 'p' LATIN SMALL LETTER P
+  Мөр 76: education='MSc' — 'M' LATIN CAPITAL LETTER M, 'S' LATIN CAPITAL LETTER S, 'c' LATIN SMALL LETTER C
+  Мөр 99: firstname='Эpдэнэ' — 'p' LATIN SMALL LETTER P
+  Мөр 118: firstname='Жaргал' — 'a' LATIN SMALL LETTER A
+  Мөр 130: education='Master' — 'M' LATIN CAPITAL LETTER M, 'a' LATIN SMALL LETTER A, 'e' LATIN SMALL LETTER E, 'r' LATIN SMALL LETTER R, 's' LATIN SMALL LETTER S, 't' LATIN SMALL LETTER T
+  Мөр 182: education='Доктор (Ph.D)' — 'D' LATIN CAPITAL LETTER D, 'P' LATIN CAPITAL LETTER P, 'h' LATIN SMALL LETTER H
+  Мөр 186: lastname='Эpдэнэ' — 'p' LATIN SMALL LETTER P
+  Мөр 262: firstname='Лхагвa' — 'a' LATIN SMALL LETTER A

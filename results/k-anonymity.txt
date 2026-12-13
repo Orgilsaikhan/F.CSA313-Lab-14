@@ -1,0 +1,8 @@
+Нийт мөр: 296
+Хагас таниулагч (QI)                        k=1 мөр  k<5 мөр  хамгийн бага k
+unit_id, job_title, education                    61      252               1
+unit_id, job_title, edu_clean                    55      252               1
+unit_id, job_group, edu_clean                     4       60               1
+unit_type, job_title, edu_clean                   1        9               1
+unit_type, job_group, edu_clean                   1        1               1
+unit_type, job_group                              0        0              46
