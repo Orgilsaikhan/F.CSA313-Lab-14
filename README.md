@@ -36,7 +36,7 @@ Starter commit: `bd63e5f` — starter.zip-ийн `lab14-ai-qa/` хавтасны
 - [x] Starter
 - [x] Ажил 1 — шаардлага → тест кейс (`test-cases.md`)
 - [x] Ажил 2 — код → нэгжийн тест, зөрүү илрүүлэлт
-- [ ] Ажил 3 — self-healing ба семантик локатор
+- [x] Ажил 3 — self-healing ба семантик локатор
 - [x] Ажил 4 — synthetic өгөгдөл + чанарын скрипт
 - [x] Ажил 5 — өгөгдлийн чанар (6 хэмжүүр), k-anonymity, `DQ_REPORT.md`
 - [ ] Дүгнэлт
@@ -141,6 +141,79 @@ $ pytest tests_ai/ -v 2>&1 | tee results/pytest-ai-after.txt
 ```
 
 **Тодруулах асуулт (Ажил 2):** (1) `a@.com`, `a@b.` — домэйны label хоосон байж болох уу? (2) `sub.test.com` зэрэг test.com-ын дэд домэйныг мөн хаах уу? (3) Тэмдэгт мөр биш оролтод (`None`) ямар зан төлөв хүлээх вэ?
+
+## Ажил 3: Self-healing ба семантик локатор
+
+> **Орчны тэмдэглэл:** `npx playwright install chromium` энэ сүлжээнд 3 удаа амжилтгүй болсон — `storage.googleapis.com` HEAD-д хариулдаг ч файлын бие 0 байт ирж timeout болдог (`results/pw-browser.txt`). Иймд Ажил 3-ын бүх ажиллуулалтыг энэ машинд өмнө нь татагдсан **Chrome Headless Shell 149.0.7790.0**-оор, `PLAYWRIGHT_BROWSERS_PATH=/tmp/lab14_browsers` түр орчны хувьсагчаар хийсэн (Playwright 1.62.1 нь 151.0.7922.34-ийг хүлээдэг). Репо, `playwright.config.ts`, `package.json` **өөрчлөгдөөгүй** — шинэ clone дээр `npm ci && npx playwright install chromium` ердийн 151 хувилбарыг татна. Локаторын зан төлөв (статик HTML, `#id`, `getByRole`) хоёр хувилбарт ялгаагүй. Ажил 3-ын commit сүлжээний асуудлаас болж Ажил 4, 5-ын **дараа** орсон.
+
+### Эвдрэл
+
+```
+$ npx playwright test 2>&1 | tee results/pw-v1.txt
+  ✓  1 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v1.html (199ms)
+  1 passed (748ms)
+
+$ DEMO=demo-v2.html npx playwright test 2>&1 | tee results/pw-v2-broken.txt
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('#loginBtn')
+  1 failed
+```
+
+v2-т `id="loginBtn"` устсан (дизайн шинэчлэлтээр `class="btn btn-primary"` болсон) тул `#loginBtn` юу ч олохгүй — `actionTimeout: 10000`-оор 10 секундэд `TimeoutError`.
+
+### Self-healing туршилт (AI 2)
+
+`demo-v2.html`-ийн бүтэн DOM + эвдэрсэн мөрийг AI 2 (Claude Haiku 5.5)-д өгч «шинэ локатор санал болго, итгэлцлийн үндэслэлээ тайлбарла» гэсэн ([`prompts/ajil3.md`](prompts/ajil3.md)). AI-ийн санал:
+
+| | Локатор | AI-ийн үндэслэл |
+|---|---|---|
+| Санал 1 (үндсэн) | `page.getByRole('button', { name: 'Нэвтрэх' })` | role + харагдах нэр — id/class өөрчлөгдөхөд эвдрэхгүй; DOM-д ганц тул strict mode OK |
+| Санал 2 | `page.locator('form.auth-form').getByRole('button', { name: 'Нэвтрэх' })` | өөр «Нэвтрэх» товч нэмэгдвэл формоор хязгаарлах |
+| (сул гэж дурдсан) | `button[type="submit"]`, `.btn-primary`, XPath | class/байрлалд суурилсан — найдваргүй гэж өөрөө үнэлсэн |
+
+Хоёр саналыг `tests_pw/login.spec.ts`-д тусдаа «self-healing» тест болгож нэмсэн. Эдгээр нь v2-ын DOM-оос сэргээсэн засвар тул анхдагчаар `demo-v2.html` дээр ажиллана (`HEALED_DEMO`-оор сольж болно):
+
+```
+$ npx playwright test -g self-healing 2>&1 | tee results/pw-v2-healed.txt
+  ✓  1 … › self-healing (AI санал 1: getByRole) — demo-v2.html
+  ✓  2 … › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v2.html
+  2 passed
+
+# нэмэлт: сэргээсэн локатор ХУУЧИН хуудсанд ажиллах уу?
+$ HEALED_DEMO=demo-v1.html npx playwright test -g self-healing 2>&1 | tee results/pw-healed-on-v1.txt
+  ✓  1 … › self-healing (AI санал 1: getByRole) — demo-v1.html
+  ✘  2 … › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v1.html
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+      - waiting for locator('form.auth-form').getByRole('button', { name: 'Нэвтрэх' })
+  1 failed
+  1 passed
+```
+
+### Семантик локатор
+
+```
+$ npx playwright test -g семантик 2>&1 | tee results/pw-semantic-v1.txt
+  ✓  1 … › семантик локатор getByRole — demo-v1.html
+  1 passed
+$ DEMO=demo-v2.html npx playwright test -g семантик 2>&1 | tee results/pw-semantic-v2.txt
+  ✓  1 … › семантик локатор getByRole — demo-v2.html
+  1 passed
+$ npx playwright test 2>&1 | tee results/pw-all-default.txt        # шинэ clone-ы шалгалт: анхдагч (v1)
+  4 passed
+```
+
+| Байдал | Файл | Үр дүн |
+|---|---|---|
+| id локатор, v1 | `results/pw-v1.txt` | 1 passed |
+| id локатор, v2 | `results/pw-v2-broken.txt` | 1 failed — `TimeoutError: locator.click` |
+| AI-ийн self-healing локатор, v2 | `results/pw-v2-healed.txt` | 2 passed |
+| семантик `getByRole`, v1 / v2 | `results/pw-semantic-v1.txt`, `pw-semantic-v2.txt` | 1 passed / 1 passed |
+| (нэмэлт) AI санал 2, v1 | `results/pw-healed-on-v1.txt` | санал 1 passed, санал 2 **failed** |
+
+### Харьцуулалт: self-healing засвар vs семантик локатор
+
+Self-healing нь тест **эвдэрсний дараа** шинэ DOM-оос хамгийн төстэй элементийг хайж засдаг «эмчилгээ» — энд AI зөв товчийг олсон ч засвар бүрийг хүн шалгах шаардлагатай, учир нь санал 2 шиг засвар нь тухайн DOM-ын агшинд (`class="auth-form"`) уягдаж, хуучин хувилбар дээр дахин эвдэрсэн. Семантик локатор нь хэрэглэгчийн харж буй **үүрэг + нэрийг** (`button` «Нэвтрэх») зорьдог тул id, class, layout өөрчлөгдөхөд v1, v2 хоёуланд засваргүй ногоон байсан — «урьдчилан сэргийлэлт». Сонирхолтой нь AI-ийн өөрийнх нь үндсэн санал семантик локатор байсан: сайн self-healing ч эцэстээ урьдчилан сэргийлэх хэлбэр рүү чиглүүлдэг. Self-healing нь id/xpath-д суурилсан олон зуун хуучин тесттэй, эсвэл харагдах текст нь байнга өөрчлөгддөг (A/B туршилт, олон хэл) UI-д түр зуурын хамгаалалт болж хэрэгтэй; харин шинэ тестийг анхнаасаа семантик локатороор бичих нь дээр. Тиймээс «урьдчилан сэргийлэлт > эмчилгээ» гэдэгтэй санал нийлнэ — гэхдээ семантик локатор ч товчны **текст** өөрчлөгдвөл эвдэрнэ (жишээ нь «Нэвтрэх» → «Үргэлжлүүлэх»), тэр үед л healing/хүний засвар хэрэг болно.
 
 ## Ажил 4: Synthetic өгөгдөл + чанарын скрипт
 

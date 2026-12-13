@@ -1,0 +1,16 @@
+$ npx playwright install chromium        # 2026-12-13, 3 удаа оролдсон — бүгд амжилтгүй
+Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+Error: Request to https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-linux64.zip timed out after 30000ms
+Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+Error: Request to https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-linux64.zip timed out after 30000ms
+Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+Error: Request to https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-linux64.zip timed out after 30000ms
+
+$ curl -r 0-262143 https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-linux64.zip
+curl: (28) Operation timed out after 20002 milliseconds with 0 bytes received   # HEAD 200, гэхдээ GET-ийн бие 0 байт
+
+# Орлуулга: энэ машинд өмнө нь (өөр төслийн Remotion) татсан Chrome Headless Shell-ийг
+# түр PLAYWRIGHT_BROWSERS_PATH=/tmp/lab14_browsers-ээр холбосон (репо, playwright.config.ts өөрчлөгдөөгүй):
+$ /tmp/lab14_browsers/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell --version
+Chromium 149.0.7790.0
+# Playwright 1.62.1-ийн хүлээх хувилбар: Chrome Headless Shell 151.0.7922.34 (node_modules/playwright-core/browsers.json)

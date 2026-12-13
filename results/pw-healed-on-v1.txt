@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:23:5 › self-healing (AI санал 1: getByRole) — demo-v1.html (173ms)
+  ✘  2 [chromium] › tests_pw/login.spec.ts:28:5 › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v1.html (10.1s)
+
+
+  1) [chromium] › tests_pw/login.spec.ts:28:5 › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v1.html 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('form.auth-form').getByRole('button', { name: 'Нэвтрэх' })
+
+
+      28 | test(`self-healing (AI санал 2: form.auth-form > getByRole) — ${HEALED_DEMO}`, async ({ page }) => {
+      29 |   await page.goto(pageUrl(HEALED_DEMO));
+    > 30 |   await page.locator('form.auth-form').getByRole('button', { name: 'Нэвтрэх' }).click();
+         |                                                                                 ^
+      31 | });
+      32 |
+      33 | // Ажил 3: семантик локатор — хэрэглэгчийн харж буй үүрэг + нэр. v1, v2 хоёуланд:
+        at /home/hugo/Documents/Classes/QA/Lab 14/tests_pw/login.spec.ts:30:81
+
+    Error Context: test-results/login-self-healing-AI-сана-6e852-rm-getByRole-—-demo-v1-html-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/login-self-healing-AI-сана-6e852-rm-getByRole-—-demo-v1-html-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/login-self-healing-AI-сана-6e852-rm-getByRole-—-demo-v1-html-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests_pw/login.spec.ts:28:5 › self-healing (AI санал 2: form.auth-form > getByRole) — demo-v1.html 
+  1 passed (10.8s)
