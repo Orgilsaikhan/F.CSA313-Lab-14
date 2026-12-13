@@ -17,11 +17,47 @@
 Энэ Python модульд pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Спецификаци нь docstring-д бий. Код спецификациас зөрвөл тестийг СПЕЦИФИКАЦИЙН дагуу бич — кодын одоогийн гаралтад бүү тааруул. Модулийг `import validators` гэж импортлоно; тест файл `tests_ai/test_validators.py` болно. Бүтэн тест файлыг нэг код блокоор өг.
 
 ```python
-<validators.py — Starter commit-ын хувилбар БҮТНЭЭРЭЭ: docstring (СПЕЦИФИКАЦИ) + is_valid_email + password_strength>
+"""
+Лаб 14, Ажил 2-ын бай модуль.
+
+СПЕЦИФИКАЦИ (бизнесийн шаардлага):
+  is_valid_email(email):
+    1. '@' тэмдэгт яг НЭГ байх ёстой.
+    2. '@'-ийн ДАРААХ хэсэгт дор хаяж нэг '.' байх ёстой (домэйн: b.co г.м).
+    3. '@'-ийн өмнөх хэсэг хоосон биш байх ёстой.
+    4. test.com домэйныг (дотоод тестийн домэйн тул) хүлээж авахгүй.
+    Бүгд биелвэл True, эс бөгөөс False.
+
+  password_strength(pw):
+    'weak'   — урт < 8
+    'medium' — урт >= 8, гэхдээ тоо ЭСВЭЛ үсэг дутуу
+    'strong' — урт >= 8, дор хаяж нэг тоо БА нэг үсэгтэй
+
+АНХААР: Хэрэгжүүлэлт спецификациас зөрсөн байж болно —
+AI-гаар тест бичүүлээд аль нь буруугаа олох нь таны ажил.
+"""
+
+
+def is_valid_email(email):
+    if "@" not in email:
+        return False
+    if email.endswith("@test.com"):
+        return False
+    return True
+
+
+def password_strength(pw):
+    if len(pw) < 8:
+        return "weak"
+    has_digit = any(c.isdigit() for c in pw)
+    has_alpha = any(c.isalpha() for c in pw)
+    if has_digit and has_alpha:
+        return "strong"
+    return "medium"
 ```
 ````
 
-(Буулгасан файл нь `git show bd63e5f:validators.py`-тэй байт бүрээрээ ижил.)
+(Буулгасан файл = `git show bd63e5f:validators.py` — Starter хувилбар, docstring = СПЕЦИФИКАЦИ.)
 
 ### AI-ийн хариулт A — түүхий
 
@@ -29,7 +65,7 @@
 
 > Доорх тест файлыг спецификацийн дагуу бичсэн. Кодын одоогийн гаралтад тааруулаагүй.
 
-Код блок → **засваргүйгээр** [`tests_ai/test_validators.py`](../tests_ai/test_validators.py)-д хадгалсан (commit «ajil 2a» — `git show <ajil 2a>:tests_ai/test_validators.py`). 12 тест функц, parametrize-аар **64 тест**.
+Код блок → **засваргүйгээр** [`tests_ai/test_validators.py`](../tests_ai/test_validators.py)-д хадгалсан (commit «ajil 2a» — `git show 58122a9:tests_ai/test_validators.py`). 12 тест функц, parametrize-аар **64 тест**.
 
 Код блокийн дараах тайлбар (түүхий):
 

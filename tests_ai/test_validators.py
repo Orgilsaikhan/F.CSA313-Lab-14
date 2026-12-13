@@ -215,3 +215,25 @@ def test_password_strength_returns_only_known_labels(pw):
 def test_module_exposes_public_functions():
     assert callable(validators.is_valid_email)
     assert callable(validators.password_strength)
+
+
+# ===========================================================================
+# ӨӨРӨӨ НЭМСЭН (AI биш) — спецификаци тодорхойгүй кейсүүд, сонгосон тайлбар.
+# AI эдгээрийг «спецификацид заагаагүй» гэж тестлээгүй. Үндэслэл: README «Ажил 2».
+# ===========================================================================
+@pytest.mark.parametrize("email", ["A@TEST.COM", "a@Test.Com", "user@TEST.com"])
+def test_own_test_com_rejected_case_insensitive(email):
+    # Дүрэм 4: DNS домэйн том/жижиг үсэг ялгадаггүй (RFC 4343) → TEST.COM == test.com
+    assert is_valid_email(email) is False
+
+
+@pytest.mark.parametrize("email", ["a@.com", "a@b."])
+def test_own_literal_rule2_dot_anywhere_after_at(email):
+    # Дүрэм 2 зөвхөн «'@'-ийн дараа дор хаяж нэг '.'» — label-ийн бүтэц заагаагүй тул
+    # нэмэлт дүрэм зохиохгүй (Тодруулах асуулт)
+    assert is_valid_email(email) is True
+
+
+def test_own_subdomain_of_test_com_is_a_different_domain():
+    # Дүрэм 4 «test.com домэйныг» — sub.test.com нь өөр домэйн (Тодруулах асуулт)
+    assert is_valid_email("a@sub.test.com") is True
