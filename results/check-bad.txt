@@ -1,0 +1,18 @@
+Файл: users-bad.csv — өгөгдлийн мөр: 21 (хүлээгдэж буй 20)
+  [R] Файл: өгөгдлийн мөр 21, хүлээгдэж буй 20
+  [D] Мөр 2: мөр 2, 22: alpha.test@example.com давхардсан
+  [A] Мөр 3: age=200 — мужаас гадуур (0<age<120)
+  [A] Мөр 4: age=0 — мужаас гадуур (0<age<120)
+  [A] Мөр 5: age='abc' — бүхэл тоо биш
+  [E] Мөр 6: country хоосон
+  [F] Мөр 7: email='foxtrot.test.example.com' — формат буруу
+  [F] Мөр 8: email='golf.test@@example.com' — формат буруу
+  [D] Мөр 9: мөр 9, 10: hotel.test@example.com давхардсан
+  [P] Мөр 11: email='juliett.test@gmail.com' — домэйн gmail.com нөөц (example.*) домэйн биш, бодит хүний хаяг байж болзошгүй
+  [H] Мөр 12: 4 багана (5 байх ёстой): ['Test Kilo', 'kilo.test@example.com', '45', 'Brazil']
+  [E] Мөр 15: role хоосон
+  [E] Мөр 16: name хоосон
+  [A] Мөр 17: age=-5 — мужаас гадуур (0<age<120)
+  [F] Мөр 18: email='quebec.test@example' — формат буруу
+Нийт асуудал: 15 (A=4, D=2, E=3, F=3, H=1, P=1, R=1)
+АСУУДАЛТАЙ
